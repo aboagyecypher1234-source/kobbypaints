@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOBBY PAINTS | Professional Painting & Decoration in Kumasi</title>
+    <meta name="description" content="KOBBY PAINTS delivers premium interior and exterior painting services, decorative finishes, and room transformations throughout Kumasi, Ghana. Call 0597770751.">
+    <meta name="keywords" content="Painting Services in Kumasi, Interior Painting Ghana, Exterior Painting Kumasi, Room Design Ghana, Decorative Finishes Kumasi, Professional Painters in Ghana, Kobby Paints">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        emailjs.init("8EdPthiRwEpWEZUbB");
+    </script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0f172a', // Deep Blue / Slate 900
+                            gold: '#d4af37', // Gold
+                            light: '#f8fafc', // Light Gray / Slate 50
+                            gray: '#64748b', // Slate 500
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover effects for gallery */
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        
+        /* Smooth Scroll behavior fix for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #0f172a;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-brand-light antialiased overflow-x-hidden">
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="text-center">
+            <h1 class="text-4xl font-serif text-brand-gold tracking-widest animate-pulse">KOBBY PAINTS</h1>
+            <p class="text-white mt-2 text-sm uppercase tracking-widest">Loading Excellence...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-serif font-bold text-white tracking-wide">
+                KOBBY <span class="text-brand-gold">PAINTS</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="text-white hover:text-brand-gold transition-colors text-sm font-medium uppercase tracking-wider">Home</a>
+                <a href="#about" class="text-white hover:text-brand-gold transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+                <a href="#services" class="text-white hover:text-brand-gold transition-colors text-sm font-medium uppercase tracking-wider">Services</a>
+                <a href="#portfolio" class="text-white hover:text-brand-gold transition-colors text-sm font-medium uppercase tracking-wider">Portfolio</a>
+                <a href="#contact" class="bg-brand-gold text-brand-blue px-6 py-2 rounded-full font-semibold hover:bg-white transition-all transform hover:scale-105 shadow-lg">Get Quote</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-brand-blue shadow-xl border-t border-gray-800 md:hidden">
+            <div class="flex flex-col p-6 space-y-4 text-center">
+                <a href="#home" class="text-white hover:text-brand-gold mobile-link">Home</a>
+                <a href="#about" class="text-white hover:text-brand-gold mobile-link">About</a>
+                <a href="#services" class="text-white hover:text-brand-gold mobile-link">Services</a>
+                <a href="#portfolio" class="text-white hover:text-brand-gold mobile-link">Portfolio</a>
+                <a href="#contact" class="text-brand-gold font-bold mobile-link">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Luxury Living Room" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-blue/90 via-brand-blue/70 to-transparent"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 pt-20">
+            <div class="max-w-3xl fade-in-up">
+                <span class="text-brand-gold font-semibold tracking-[0.2em] uppercase mb-4 block">Premium Painting Services in Kumasi</span>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-tight mb-6">
+                    Transform Your Space with <span class="text-brand-gold italic">Professional</span> Painting
+                </h1>
+                <p class="text-gray-200 text-lg md:text-xl mb-8 leading-relaxed max-w-2xl">
+                    KOBBY PAINTS delivers premium interior and exterior painting services, decorative finishes, and room transformations throughout Kumasi and beyond.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="bg-brand-gold text-brand-blue px-8 py-4 rounded-full font-bold text-center hover:bg-white transition-all transform hover:-translate-y-1 shadow-lg shadow-brand-gold/20">
+                        Get a Free Quote
+                    </a>
+                    <a href="https://wa.me/233597770751" target="_blank" class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-center hover:bg-white hover:text-brand-blue transition-all transform hover:-translate-y-1">
+                        <i class="fab fa-whatsapp mr-2"></i> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 relative fade-in-up">
+                    <div class="relative z-10 rounded-lg overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Painter at work" class="w-full h-auto object-cover">
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-brand-gold/20 rounded-full -z-0 blur-2xl"></div>
+                    <div class="absolute -top-6 -left-6 w-48 h-48 bg-brand-blue/10 rounded-full -z-0 blur-2xl"></div>
+                </div>
+                
+                <div class="lg:w-1/2 fade-in-up delay-100">
+                    <h4 class="text-brand-gold font-bold uppercase tracking-widest mb-2">Who We Are</h4>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-blue mb-6">Crafting Beautiful Spaces Since Day One</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        At <strong>KOBBY PAINTS</strong>, we are more than just painters; we are artists dedicated to transforming your environment. Based in Kotei, Kumasi, we have built a reputation for excellence, reliability, and stunning craftsmanship.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Whether it's a cozy bedroom makeover or a large-scale commercial project, our team approaches every job with the same level of passion and attention to detail. We use only high-quality materials to ensure durability and a flawless finish that stands the test of time.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="bg-brand-blue/5 p-3 rounded-full text-brand-gold mr-4">
+                                <i class="fas fa-check-circle text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-brand-blue">Quality Materials</h5>
+                                <p class="text-sm text-gray-500">Top-tier paints & primers</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-brand-blue/5 p-3 rounded-full text-brand-gold mr-4">
+                                <i class="fas fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-brand-blue">Timely Delivery</h5>
+                                <p class="text-sm text-gray-500">On schedule, every time</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <h4 class="text-brand-gold font-bold uppercase tracking-widest mb-2">Our Expertise</h4>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-blue mb-4">Comprehensive Painting Solutions</h2>
+                <p class="text-gray-600">From residential makeovers to commercial projects, we handle it all with precision and care.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group fade-in-up">
+                    <div class="w-14 h-14 bg-brand-blue rounded-lg flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-brand-blue transition-colors">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Interior Painting</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Flawless wall finishes for living rooms, bedrooms, and kitchens using premium low-VOC paints.</p>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group fade-in-up delay-100">
+                    <div class="w-14 h-14 bg-brand-blue rounded-lg flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-brand-blue transition-colors">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Exterior Painting</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Weather-resistant coatings that protect your building and boost curb appeal in Kumasi's climate.</p>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group fade-in-up delay-200">
+                    <div class="w-14 h-14 bg-brand-blue rounded-lg flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-brand-blue transition-colors">
+                        <i class="fas fa-brush"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Decorative Finishes</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Texture designs, feature walls, and specialized artistic techniques to create unique focal points.</p>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group fade-in-up delay-300">
+                    <div class="w-14 h-14 bg-brand-blue rounded-lg flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-brand-blue transition-colors">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Room Makeovers</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Complete color consultation and design transformation to modernize your living or office space.</p>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group fade-in-up">
+                    <div class="w-14 h-14 bg-brand-blue rounded-lg flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-brand-blue transition-colors">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Wall Repairs</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Professional surface preparation, crack filling, and smoothing before any paint is applied.</p>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group fade-in-up delay-100">
+                    <div class="w-14 h-14 bg-brand-blue rounded-lg flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-brand-blue transition-colors">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Commercial Projects</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Efficient painting services for offices, shops, and industrial spaces with minimal disruption.</p>
+                </div>
+
+                <!-- Service Card 7 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group fade-in-up delay-200">
+                    <div class="w-14 h-14 bg-brand-blue rounded-lg flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-brand-blue transition-colors">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Color Consultation</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Expert advice on color psychology and trends to match your personality and brand.</p>
+                </div>
+
+                <!-- Service Card 8 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group fade-in-up delay-300">
+                    <div class="w-14 h-14 bg-brand-blue rounded-lg flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-brand-blue transition-colors">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Restoration</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Bringing old, faded, or damaged painted surfaces back to their original glory.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-brand-blue text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-700">
+                <div class="p-4 fade-in-up">
+                    <i class="fas fa-award text-4xl text-brand-gold mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Professional Workmanship</h3>
+                    <p class="text-gray-400 text-sm">Meticulous attention to detail in every stroke.</p>
+                </div>
+                <div class="p-4 fade-in-up delay-100">
+                    <i class="fas fa-hand-holding-usd text-4xl text-brand-gold mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Affordable Pricing</h3>
+                    <p class="text-gray-400 text-sm">Premium quality services at competitive Ghanaian rates.</p>
+                </div>
+                <div class="p-4 fade-in-up delay-200">
+                    <i class="fas fa-smile text-4xl text-brand-gold mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Customer Satisfaction</h3>
+                    <p class="text-gray-400 text-sm">We don't leave until you are 100% happy with the result.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12 fade-in-up">
+                <h4 class="text-brand-gold font-bold uppercase tracking-widest mb-2">Our Work</h4>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-blue mb-4">Recent Transformations</h2>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in-up">
+                <button class="filter-btn active px-6 py-2 rounded-full border border-brand-blue bg-brand-blue text-white hover:bg-brand-gold hover:border-brand-gold hover:text-brand-blue transition-all" data-filter="all">All</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-gray-300 text-gray-600 hover:border-brand-blue hover:text-brand-blue transition-all" data-filter="interior">Interior</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-gray-300 text-gray-600 hover:border-brand-blue hover:text-brand-blue transition-all" data-filter="exterior">Exterior</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-gray-300 text-gray-600 hover:border-brand-blue hover:text-brand-blue transition-all" data-filter="decorative">Decorative</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <!-- Item 1: Interior -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer h-64 fade-in-up" data-category="interior" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Living Room Blue Walls" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="overlay absolute inset-0 bg-brand-blue/80 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h4 class="text-xl font-bold">Living Room Refresh</h4>
+                        <p class="text-sm text-brand-gold">Interior Painting</p>
+                        <i class="fas fa-search-plus mt-4 text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Item 2: Exterior -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer h-64 fade-in-up delay-100" data-category="exterior" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury House Exterior" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="overlay absolute inset-0 bg-brand-blue/80 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h4 class="text-xl font-bold">Villa Exterior</h4>
+                        <p class="text-sm text-brand-gold">Exterior Coating</p>
+                        <i class="fas fa-search-plus mt-4 text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Item 3: Decorative -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer h-64 fade-in-up delay-200" data-category="decorative" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Feature Wall Design" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="overlay absolute inset-0 bg-brand-blue/80 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h4 class="text-xl font-bold">Bedroom Feature Wall</h4>
+                        <p class="text-sm text-brand-gold">Decorative Finish</p>
+                        <i class="fas fa-search-plus mt-4 text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Item 4: Interior -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer h-64 fade-in-up" data-category="interior" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Office Space Painting" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="overlay absolute inset-0 bg-brand-blue/80 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h4 class="text-xl font-bold">Corporate Office</h4>
+                        <p class="text-sm text-brand-gold">Commercial Interior</p>
+                        <i class="fas fa-search-plus mt-4 text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Item 5: Exterior -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer h-64 fade-in-up delay-100" data-category="exterior" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1593696140829-c58b652b92c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Building Facade" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="overlay absolute inset-0 bg-brand-blue/80 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h4 class="text-xl font-bold">Residential Complex</h4>
+                        <p class="text-sm text-brand-gold">Exterior Restoration</p>
+                        <i class="fas fa-search-plus mt-4 text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Item 6: Decorative -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer h-64 fade-in-up delay-200" data-category="decorative" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Textured Wall" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="overlay absolute inset-0 bg-brand-blue/80 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h4 class="text-xl font-bold">Texture Art</h4>
+                        <p class="text-sm text-brand-gold">Specialty Finish</p>
+                        <i class="fas fa-search-plus mt-4 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-blue">What Our Clients Say</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-md fade-in-up">
+                    <div class="flex text-brand-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Kobby Paints transformed my living room completely. The team was professional, clean, and finished ahead of schedule. Highly recommended for anyone in Kumasi!"</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-bold mr-3">A</div>
+                        <div>
+                            <h5 class="font-bold text-brand-blue">Akosua M.</h5>
+                            <p class="text-xs text-gray-500">Homeowner, Kumasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-md fade-in-up delay-100">
+                    <div class="flex text-brand-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Excellent service for our office renovation. The color consultation helped us choose a palette that really boosts productivity. Great job guys."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-bold mr-3">K</div>
+                        <div>
+                            <h5 class="font-bold text-brand-blue">Kwame O.</h5>
+                            <p class="text-xs text-gray-500">Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-md fade-in-up delay-200">
+                    <div class="flex text-brand-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Very affordable pricing without compromising on quality. The exterior of my house looks brand new. Thank you Kobby Paints!"</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-bold mr-3">E</div>
+                        <div>
+                            <h5 class="font-bold text-brand-blue">Emmanuel T.</h5>
+                            <p class="text-xs text-gray-500">Resident, Kotei</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Contact Info -->
+                <div class="lg:w-1/3 fade-in-up">
+                    <h4 class="text-brand-gold font-bold uppercase tracking-widest mb-2">Get In Touch</h4>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-blue mb-6">Let's Discuss Your Project</h2>
+                    <p class="text-gray-600 mb-8">Ready to transform your space? Contact us today for a free consultation and quote.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center text-brand-gold text-xl mr-4 shrink-0">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-brand-blue">Phone / WhatsApp</h5>
+                                <p class="text-gray-600">0597770751</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center text-brand-gold text-xl mr-4 shrink-0">
+                                <i class="fab fa-snapchat-ghost"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-brand-blue">Snapchat</h5>
+                                <p class="text-gray-600">@ko.bbycypher</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center text-brand-gold text-xl mr-4 shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-brand-blue">Location</h5>
+                                <p class="text-gray-600">Kotei, Kumasi, Ghana</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed Placeholder (Using an image for performance/simplicity as per rules, but styled like a map) -->
+                    <div class="mt-8 rounded-lg overflow-hidden shadow-lg h-48 bg-gray-200 relative group">
+                         <iframe 
+                            width="100%" 
+                            height="100%" 
+                            frameborder="0" 
+                            scrolling="no" 
+                            marginheight="0" 
+                            marginwidth="0" 
+                            src="https://maps.google.com/maps?q=Kotei,+Kumasi,+Ghana&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                            class="grayscale hover:grayscale-0 transition-all duration-500">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:w-2/3 bg-brand-light p-8 md:p-12 rounded-2xl shadow-inner fade-in-up delay-100">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-brand-blue mb-2">Your Name</label>
+                                <input type="text" name="from_name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 outline-none transition-all" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-brand-blue mb-2">Phone Number</label>
+                                <input type="tel" name="phone" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 outline-none transition-all" placeholder="05XXXXXXXX">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-brand-blue mb-2">Email Address</label>
+                            <input type="email" name="from_email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 outline-none transition-all" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-brand-blue mb-2">Service Interested In</label>
+                            <select name="service" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 outline-none transition-all bg-white">
+                                <option>Interior Painting</option>
+                                <option>Exterior Painting</option>
+                                <option>Decorative Finishes</option>
+                                <option>Room Makeover</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-brand-blue mb-2">Message</label>
+                            <textarea name="message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 outline-none transition-all" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-blue text-white font-bold py-4 rounded-lg hover:bg-brand-gold hover:text-brand-blue transition-all transform hover:-translate-y-1 shadow-lg">
+                            Send Message
+                        </button>
+                        <p id="formStatus" class="text-center font-medium text-sm mt-2"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-blue text-white pt-16 pb-8 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <a href="#" class="text-2xl font-serif font-bold text-white tracking-wide mb-6 block">
+                        KOBBY <span class="text-brand-gold">PAINTS</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Premium painting and decoration services in Kumasi. Transforming homes and businesses with color and style.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/233597770751" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-blue transition-all" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.snapchat.com/add/ko.bbycypher" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-blue transition-all" title="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
+                        <a href="tel:+233597770751" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-blue transition-all" title="Call Us"><i class="fas fa-phone-alt"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-brand-gold">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-brand-gold">Services</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li>Interior Painting</li>
+                        <li>Exterior Painting</li>
+                        <li>Decorative Finishes</li>
+                        <li>Wall Repairs</li>
+                        <li>Color Consultation</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-brand-gold">Contact Info</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-brand-gold"></i> Kotei, Kumasi, Ghana</li>
+                        <li class="flex items-center"><i class="fas fa-phone-alt mr-3 text-brand-gold"></i> 0597770751</li>
+                        <li class="flex items-center"><i class="fab fa-snapchat-ghost mr-3 text-brand-gold"></i> <a href="https://www.snapchat.com/add/ko.bbycypher" target="_blank" class="hover:text-white transition-colors">@ko.bbycypher</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 KOBBY PAINTS. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/233597770751" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:bg-green-600 transition-all transform hover:scale-110 animate-bounce-slow">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[60] bg-black/95 hidden flex justify-center items-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl hover:text-brand-gold focus:outline-none">&times;</button>
+        <img id="lightbox-img" src="" alt="Full view" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border-2 border-brand-gold">
+        <div id="lightbox-caption" class="absolute bottom-6 left-0 w-full text-center text-white font-serif text-xl"></div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Remove Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-brand-blue', 'shadow-md', 'py-2');
+                navbar.classList.remove('bg-transparent', 'py-4');
+            } else {
+                navbar.classList.remove('bg-brand-blue', 'shadow-md', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer for Fade-in Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-blue', 'text-white', 'border-brand-blue');
+                    b.classList.add('text-gray-600', 'border-gray-300');
+                });
+                // Add active class to clicked
+                btn.classList.remove('text-gray-600', 'border-gray-300');
+                btn.classList.add('bg-brand-blue', 'text-white', 'border-brand-blue');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 50);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+
+        // Lightbox Functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const title = element.querySelector('h4').innerText;
+            const desc = element.querySelector('p').innerText;
+            
+            lightboxImg.src = img.src;
+            lightboxCaption.innerText = `${title} - ${desc}`;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close lightbox on clicking outside image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Contact Form Handling with EmailJS
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const status = document.getElementById('formStatus');
+            const originalText = btn.innerText;
+
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+            status.textContent = '';
+            status.style.color = '';
+
+            emailjs.sendForm(
+                'service_fv15sqd',
+                'template_9rowewd',
+                this
+            ).then(() => {
+                status.textContent = '✅ Message sent! We\'ll contact you shortly.';
+                status.style.color = '#16a34a';
+                this.reset();
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75');
+            }).catch((error) => {
+                status.textContent = '❌ Failed to send. Please call us on 0597770751.';
+                status.style.color = '#dc2626';
+                console.error('EmailJS error:', error);
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75');
+            });
+        });
+    </script>
+</body>
+</html>
+
